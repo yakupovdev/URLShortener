@@ -1,0 +1,10 @@
+-- +goose Up
+CREATE TABLE IF NOT EXISTS  urls (
+    id SERIAL PRIMARY KEY,
+    default_url VARCHAR(255) NOT NULL UNIQUE,
+    short_url VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- +goose Down
+DROP TABLE IF EXISTS urls;
